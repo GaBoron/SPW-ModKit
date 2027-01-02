@@ -8,7 +8,7 @@ import java.util.function.Predicate;
 
 /** One scope per plugin and host loader. Only successful resolutions are retained. */
 public final class SpwHooks {
-    public static final String VERSION = "0.2.1";
+    public static final String VERSION = "0.2.2";
     public static final String HOST_VERSION = "1.21.0";
     public static final String CONTROLLER = "com.xuncorp.voxzen.service.PlaybackController";
     public static final String SERVICE = "com.xuncorp.voxzen.service.PlaybackService";
