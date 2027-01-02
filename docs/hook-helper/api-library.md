@@ -7,8 +7,8 @@
 | 入口 | 主要用途 |
 | --- | --- |
 | `QueueLayout` | 原始与随机队列、索引及槽位结构 |
-| `queue.QueueCommands`、<br>`queue.HostQueueSelection`、<br>`queue.PlaybackModes` | 队列命令、选曲与播放模式 |
-| `library.LibraryRefresh`、`library.LibraryIndexTargets`、`library.LibrarySearchTargets` | 曲库刷新、分类索引、搜索过滤与列表/网格状态 |
+| `queue.QueueCommands`、<br>`queue.HostQueueSelection`、<br>`queue.TrackQueueActions`、<br>`queue.PlaybackModes` | 队列命令、选曲、单曲插队/追加与播放模式 |
+| `library.LibraryRefresh`、`library.LibraryIndexTargets`、`library.LibrarySearchTargets`、`library.TrackRowTargets` | 曲库刷新、分类索引、搜索过滤、歌曲行调用点与列表/网格状态 |
 | `library.TrackRows`、`library.PlaylistRows` | 曲目、回放增益、歌单及成员 |
 
 ## 解析队列布局
@@ -205,3 +205,8 @@ println(targets.artists.stateType.name)
 
 - 每个 `SearchFilterPoint` 提供 `method`（`invokeSuspend(Object)`）与 `prefilter(instance, shouldPrefilter, matches)`。
 - 在 `method` 执行前调用 `prefilter`：若命中非空结果，会临时替换捕获的条目集合并清空搜索词以复用宿主原生排序与分组逻辑，返回 `Restoration` 供调用结束后还原字段；若无命中，保持原字段不变以保留宿主原生无结果状态。
+
+## 歌曲列表行与快捷加队
+
+- `library.TrackRowTargets.resolve(hostClass)` 动态定位 `TrackLazyColumn` 调用的歌曲行组件 `TrackItem`（返回 `trackItemSite: Site` 与 `trackType: Class<*>`），覆盖曲库全部歌曲、专辑、艺术家、歌单、文件夹和流派等列表页，不误匹配歌曲详情或自定义排序页。
+- `queue.TrackQueueActions.resolve(hostClass)` 动态定位 `PlaybackController.addToPlayNext`、对应模式枚举（`QueueInsertPosition.AfterCurrent`、`AfterLastAdded`、`AtQueueEnd`）及 `Track` 到 `PiscesMediaItem` 的转换方法，提供 `addTrack(track, position)` 供插件在用户主动点击时插队或追加至队尾。
